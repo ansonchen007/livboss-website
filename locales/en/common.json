@@ -147,6 +147,10 @@
         "excerpt": "An in-depth look at the science behind broccoli sprouts, sulforaphane, and their relationship with liver health. Includes clinical trial data and safety considerations.",
         "imageAlt": "Scientific research on broccoli sprouts and liver health"
       }
+    },
+    "comingSoon": {
+      "title": "More detailed content coming soon",
+      "body": "We are preparing in-depth scientific content for this article. Stay tuned!"
     }
   },
   "products": {
@@ -473,8 +477,15 @@
   "language": {
     "current": "EN",
     "en": "English",
-    "zh": "中文",
+    "zh": "简体中文",
+    "zh-hk": "繁體中文",
     "ja": "日本語"
   },
-  "cta_header": "Learn More"
+  "cta_header": "Learn More",
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "Sorry, the page you are looking for does not exist.",
+    "backHome": "Back to Home",
+    "backHealth": "Back to Health Center"
+  }
 }

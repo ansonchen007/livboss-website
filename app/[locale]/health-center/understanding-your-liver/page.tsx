@@ -30,18 +30,15 @@ export default async function UnderstandingYourLiverArticle({ params }: Props) {
   const { locale } = await params;
 
   // Import locale-specific content
-  let ArticleContent: React.ComponentType;
-  
-  if (locale === 'zh') {
-    const ContentZH = (await import('./content-zh')).default;
-    ArticleContent = ContentZH;
-  } else if (locale === 'ja') {
-    const ContentJA = (await import('./content-ja')).default;
-    ArticleContent = ContentJA;
-  } else {
-    const ContentEN = (await import('./content-en')).default;
-    ArticleContent = ContentEN;
-  }
+  const t = await getTranslations({ locale, namespace: 'health' });
+  const contentLoaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+    'zh': () => import('./content-zh'),
+    'zh-hk': () => import('./content-zh-hk'),
+    'ja': () => import('./content-ja'),
+    'en': () => import('./content-en'),
+  };
+  const loadContent = contentLoaders[locale] ?? contentLoaders['en'];
+  const ArticleContent = (await loadContent()).default;
 
   return (
     <>
@@ -56,7 +53,7 @@ export default async function UnderstandingYourLiverArticle({ params }: Props) {
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            {locale === 'zh' ? '返回健康中心' : locale === 'ja' ? '健康センターに戻る' : 'Back to Health Center'}
+            {t('article.backToList')}
           </Link>
 
           <ArticleContent />

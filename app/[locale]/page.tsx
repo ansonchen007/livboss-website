@@ -1,6 +1,6 @@
 import {Metadata} from 'next';
 import {getTranslations} from 'next-intl/server';
-import {locales} from '@/i18n';
+import {locales, ogLocaleFor, hreflangFor} from '@/i18n';
 import HomePageClient from './HomePageClient';
 import {generateOrganizationSchema, generateProductSchema, generateWebsiteSchema} from '@/lib/schema';
 
@@ -22,7 +22,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const alternateLanguages: Record<string, string> = {};
   locales.forEach((loc) => {
     const path = loc === 'en' ? '' : `/${loc}`;
-    alternateLanguages[loc === 'zh' ? 'zh-CN' : loc] = `${siteUrl}${path}`;
+    alternateLanguages[hreflangFor(loc)] = `${siteUrl}${path}`;
   });
   
   const metaTitle = t('metaTitle');
@@ -38,7 +38,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
       description: metaDescription,
       url: currentUrl,
       siteName: brandT('name'),
-      locale: locale === 'zh' ? 'zh_CN' : locale === 'ja' ? 'ja_JP' : 'en_US',
+      locale: ogLocaleFor(locale),
       type: 'website',
       images: [
         {

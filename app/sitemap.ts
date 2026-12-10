@@ -1,5 +1,5 @@
 import {MetadataRoute} from 'next';
-import {locales} from '@/i18n';
+import {locales, hreflangFor} from '@/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.livboss.com';
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const alternateLanguages: Record<string, string> = {};
       locales.forEach((loc) => {
         const altPath = loc === 'en' ? '' : `/${loc}`;
-        alternateLanguages[loc === 'zh' ? 'zh-CN' : loc] = `${siteUrl}${altPath}${route.path}`;
+        alternateLanguages[hreflangFor(loc)] = `${siteUrl}${altPath}${route.path}`;
       });
       
       pages.push({

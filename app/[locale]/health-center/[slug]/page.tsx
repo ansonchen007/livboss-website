@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { dateLocaleFor } from '@/i18n';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Link from 'next/link';
@@ -63,16 +64,14 @@ export default async function ArticleDetailPage({ params }: Props) {
   if (slug === 'broccoli-sprouts-liver-support') {
     // Use the full detailed content we already created
     try {
-      if (locale === 'zh') {
-        const module = await import('../broccoli-sprouts-liver-support/content-zh');
-        ArticleContent = module.default;
-      } else if (locale === 'ja') {
-        const module = await import('../broccoli-sprouts-liver-support/content-ja');
-        ArticleContent = module.default;
-      } else {
-        const module = await import('../broccoli-sprouts-liver-support/content-en');
-        ArticleContent = module.default;
-      }
+      const contentLoaders: Record<string, () => Promise<{ default: React.ComponentType }>> = {
+        'zh': () => import('../broccoli-sprouts-liver-support/content-zh'),
+        'zh-hk': () => import('../broccoli-sprouts-liver-support/content-zh-hk'),
+        'ja': () => import('../broccoli-sprouts-liver-support/content-ja'),
+        'en': () => import('../broccoli-sprouts-liver-support/content-en'),
+      };
+      const loadContent = contentLoaders[locale] ?? contentLoaders['en'];
+      ArticleContent = (await loadContent()).default;
     } catch (error) {
       console.error('Error loading article content:', error);
       // Fallback to placeholder
@@ -90,16 +89,10 @@ export default async function ArticleDetailPage({ params }: Props) {
       <div className="prose prose-lg max-w-none">
         <div className="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-lg">
           <p className="text-amber-900">
-            <strong>
-              {locale === 'zh' && '更多内容即将推出'}
-              {locale === 'ja' && 'より詳細なコンテンツは近日公開予定です'}
-              {locale === 'en' && 'More detailed content coming soon'}
-            </strong>
+            <strong>{commonT('comingSoon.title')}</strong>
           </p>
           <p className="text-amber-800 mt-3">
-            {locale === 'zh' && '我们正在为这篇文章准备深入的科学内容。敬请期待！'}
-            {locale === 'ja' && 'この記事の詳細な科学的コンテンツを準備中です。お楽しみに！'}
-            {locale === 'en' && 'We are preparing in-depth scientific content for this article. Stay tuned!'}
+            {commonT('comingSoon.body')}
           </p>
         </div>
       </div>
@@ -113,12 +106,7 @@ export default async function ArticleDetailPage({ params }: Props) {
   // Format date
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    if (locale === 'zh') {
-      return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
-    } else if (locale === 'ja') {
-      return date.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
-    }
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return date.toLocaleDateString(dateLocaleFor(locale), { year: 'numeric', month: 'long', day: 'numeric' });
   };
 
   return (

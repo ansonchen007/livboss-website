@@ -1,5 +1,5 @@
 import {getRequestConfig} from 'next-intl/server';
-import {locales} from './config';
+import {locales, messageFolderFor} from './config';
 
 export default getRequestConfig(async ({requestLocale}) => {
   // This typically corresponds to the `[locale]` segment
@@ -10,10 +10,8 @@ export default getRequestConfig(async ({requestLocale}) => {
     locale = 'en';
   }
 
-  const mappedLocale = locale === 'zh' ? 'zh-CN' : locale;
-
   return {
     locale,
-    messages: (await import(`../locales/${mappedLocale}/common.json`)).default
+    messages: (await import(`../locales/${messageFolderFor(locale)}/common.json`)).default
   };
 });

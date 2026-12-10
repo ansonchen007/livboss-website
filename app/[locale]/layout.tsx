@@ -1,7 +1,7 @@
 import {NextIntlClientProvider} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
-import {locales} from '@/i18n';
+import {locales, htmlLangFor} from '@/i18n';
 import Footer from '@/components/Footer';
 import ScrollToTop from '@/components/ScrollToTop';
 import Script from 'next/script';
@@ -47,13 +47,13 @@ export default async function LocaleLayout({
         "@type": "ContactPoint",
         "contactType": "customer service",
         "email": "hello@livboss.com",
-        "availableLanguage": ["en", "zh-CN", "ja"]
+        "availableLanguage": ["en", "zh-CN", "zh-HK", "ja"]
       }
     ]
   };
 
   return (
-    <html lang={locale}>
+    <html lang={htmlLangFor(locale)}>
       <head>
         {/* Meta tags for responsive design and PWA */}
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />

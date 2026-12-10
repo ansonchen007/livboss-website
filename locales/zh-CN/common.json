@@ -147,6 +147,10 @@
         "excerpt": "深入探讨西兰花芽、萝卜硫素与肝脏健康之间的科学关系。包含临床试验数据和安全性注意事项。",
         "imageAlt": "西兰花芽与肝脏健康的科学研究"
       }
+    },
+    "comingSoon": {
+      "title": "更多内容即将推出",
+      "body": "我们正在为这篇文章准备深入的科学内容。敬请期待！"
     }
   },
   "products": {
@@ -471,10 +475,17 @@
     "copyright": "© 力博斯集团有限公司 {year}。保留所有权利。"
   },
   "language": {
-    "current": "中",
+    "current": "简",
     "en": "English",
-    "zh": "中文",
+    "zh": "简体中文",
+    "zh-hk": "繁體中文",
     "ja": "日本語"
   },
-  "cta_header": "了解产品"
+  "cta_header": "了解产品",
+  "notFound": {
+    "title": "页面未找到",
+    "description": "抱歉，您访问的页面不存在。",
+    "backHome": "返回首页",
+    "backHealth": "返回健康中心"
+  }
 }

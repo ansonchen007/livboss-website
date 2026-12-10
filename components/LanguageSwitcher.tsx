@@ -3,7 +3,7 @@
 import {useLocale, useTranslations} from 'next-intl';
 import {usePathname, useRouter} from 'next/navigation';
 import {useState, useTransition} from 'react';
-import {locales, type Locale} from '@/i18n';
+import {locales, localeConfig, type Locale} from '@/i18n';
 
 interface LanguageSwitcherProps {
   isLight?: boolean; // For transparent header mode
@@ -18,14 +18,8 @@ export default function LanguageSwitcher({ isLight = false, showLabel = false }:
   const [isPending, startTransition] = useTransition();
   const [isOpen, setIsOpen] = useState(false);
 
-  const getLanguageLabel = (loc: string) => {
-    switch (loc) {
-      case 'en': return 'EN';
-      case 'zh': return '中';
-      case 'ja': return '日';
-      default: return 'EN';
-    }
-  };
+  const getLanguageLabel = (loc: string) =>
+    localeConfig[loc as Locale]?.shortLabel ?? localeConfig.en.shortLabel;
 
   const switchLocale = (newLocale: Locale) => {
     startTransition(() => {
@@ -94,33 +88,18 @@ export default function LanguageSwitcher({ isLight = false, showLabel = false }:
           
           {/* Dropdown */}
           <div className="absolute right-0 mt-3 w-40 bg-white rounded-sm shadow-lg border border-gray-100 overflow-hidden z-50">
-            <button
-              onClick={() => switchLocale('en')}
-              className={`w-full px-4 py-3 text-left text-sm tracking-wider uppercase transition-colors ${
-                locale === 'en' ? 'text-primary font-medium bg-primary/5' : 'text-deep-brown font-light'
-              } ${hoverBg}`}
-              disabled={isPending}
-            >
-              {t('en')}
-            </button>
-            <button
-              onClick={() => switchLocale('zh')}
-              className={`w-full px-4 py-3 text-left text-sm tracking-wider uppercase transition-colors ${
-                locale === 'zh' ? 'text-primary font-medium bg-primary/5' : 'text-deep-brown font-light'
-              } ${hoverBg}`}
-              disabled={isPending}
-            >
-              {t('zh')}
-            </button>
-            <button
-              onClick={() => switchLocale('ja')}
-              className={`w-full px-4 py-3 text-left text-sm tracking-wider uppercase transition-colors ${
-                locale === 'ja' ? 'text-primary font-medium bg-primary/5' : 'text-deep-brown font-light'
-              } ${hoverBg}`}
-              disabled={isPending}
-            >
-              {t('ja')}
-            </button>
+            {locales.map((loc) => (
+              <button
+                key={loc}
+                onClick={() => switchLocale(loc)}
+                className={`w-full px-4 py-3 text-left text-sm tracking-wider uppercase transition-colors ${
+                  locale === loc ? 'text-primary font-medium bg-primary/5' : 'text-deep-brown font-light'
+                } ${hoverBg}`}
+                disabled={isPending}
+              >
+                {t(loc)}
+              </button>
+            ))}
           </div>
         </>
       )}

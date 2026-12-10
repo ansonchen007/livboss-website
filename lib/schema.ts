@@ -1,3 +1,10 @@
+import {dateLocaleFor} from '@/i18n';
+
+/** Pick a localized string, falling back to English for unknown locales. */
+function pick(locale: string, map: Record<string, string>): string {
+  return map[locale] ?? map.en;
+}
+
 export function generateOrganizationSchema(locale: string) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.livboss.com';
   
@@ -8,11 +15,12 @@ export function generateOrganizationSchema(locale: string) {
     alternateName: '肝动力',
     url: siteUrl,
     logo: `${siteUrl}/logo/livboss-logo.svg`,
-    description: locale === 'zh' 
-      ? '高端护肝补充剂品牌，采用西兰花芽精华配方' 
-      : locale === 'ja'
-      ? '高級肝臓サポートサプリメント、ブロッコリースプラウト配合'
-      : 'Premium liver health supplement brand with broccoli sprout formula',
+    description: pick(locale, {
+      zh: '高端护肝补充剂品牌，采用西兰花芽精华配方',
+      'zh-hk': '高端護肝補充劑品牌，採用西蘭花芽精華配方',
+      ja: '高級肝臓サポートサプリメント、ブロッコリースプラウト配合',
+      en: 'Premium liver health supplement brand with broccoli sprout formula',
+    }),
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
@@ -33,11 +41,12 @@ export function generateProductSchema(locale: string) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'LivBoss Broccoli Sprout Formula',
-    description: locale === 'zh'
-      ? '高浓度西兰花芽提取物，含有效护肝成分萝卜硫素'
-      : locale === 'ja'
-      ? '高濃度ブロッコリースプラウトエキス、スルフォラファン配合'
-      : 'High-concentration broccoli sprout extract with sulforaphane for liver support',
+    description: pick(locale, {
+      zh: '高浓度西兰花芽提取物，含有效护肝成分萝卜硫素',
+      'zh-hk': '高濃度西蘭花芽提取物，含有效護肝成分蘿蔔硫素',
+      ja: '高濃度ブロッコリースプラウトエキス、スルフォラファン配合',
+      en: 'High-concentration broccoli sprout extract with sulforaphane for liver support',
+    }),
     image: `${siteUrl}/images/hero-livboss-broccoli.jpg`,
     brand: {
       '@type': 'Brand',
@@ -67,12 +76,13 @@ export function generateWebsiteSchema(locale: string) {
     '@type': 'WebSite',
     name: 'LivBoss',
     url: siteUrl,
-    description: locale === 'zh'
-      ? 'LivBoss 肝动力 - 专业护肝健康品牌'
-      : locale === 'ja'
-      ? 'LivBoss - プロフェッショナル肝臓ウェルネスブランド'
-      : 'LivBoss - Professional Liver Wellness Brand',
-    inLanguage: locale === 'zh' ? 'zh-CN' : locale === 'ja' ? 'ja-JP' : 'en-US',
+    description: pick(locale, {
+      zh: 'LivBoss 肝动力 - 专业护肝健康品牌',
+      'zh-hk': 'LivBoss 肝動力 - 專業護肝健康品牌',
+      ja: 'LivBoss - プロフェッショナル肝臓ウェルネスブランド',
+      en: 'LivBoss - Professional Liver Wellness Brand',
+    }),
+    inLanguage: dateLocaleFor(locale),
     potentialAction: {
       '@type': 'SearchAction',
       target: `${siteUrl}/search?q={search_term_string}`,

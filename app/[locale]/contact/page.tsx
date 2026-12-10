@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import {ogLocaleFor} from '@/i18n';
 import type { Metadata } from 'next';
 import ContactForm from './ContactForm';
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: currentUrl,
       siteName: 'LivBoss',
-      locale: locale === 'zh' ? 'zh_CN' : locale === 'ja' ? 'ja_JP' : 'en_US',
+      locale: ogLocaleFor(locale),
       type: 'website',
       images: [
         {
@@ -47,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         en: `${siteUrl}/contact`,
         'zh-CN': `${siteUrl}/zh/contact`,
+        'zh-HK': `${siteUrl}/zh-hk/contact`,
         ja: `${siteUrl}/ja/contact`,
       },
     },

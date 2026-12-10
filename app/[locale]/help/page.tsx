@@ -1,4 +1,5 @@
 import { useTranslations } from 'next-intl';
+import {ogLocaleFor, hreflangFor} from '@/i18n';
 import { getTranslations } from 'next-intl/server';
 import Header from '@/components/Header';
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
   const alternateLanguages: Record<string, string> = {};
   ['en', 'zh', 'ja'].forEach((loc) => {
     const path = loc === 'en' ? '' : `/${loc}`;
-    alternateLanguages[loc === 'zh' ? 'zh-CN' : loc] = `${siteUrl}${path}/help`;
+    alternateLanguages[hreflangFor(loc)] = `${siteUrl}${path}/help`;
   });
   
   const metaTitle = t('metaTitle');
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
       description: metaDescription,
       url: currentUrl,
       siteName: 'LivBoss',
-      locale: locale === 'zh' ? 'zh_CN' : locale === 'ja' ? 'ja_JP' : 'en_US',
+      locale: ogLocaleFor(locale),
       type: 'website',
       images: [
         {

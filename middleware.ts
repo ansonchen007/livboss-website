@@ -11,5 +11,5 @@ export default createMiddleware({
 export const config = {
   // Match only internationalized pathnames
   // Exclude static files (with extensions) and specific paths
-  matcher: ['/', '/(zh|ja)/:path*', '/((?!api|_next|_vercel|icon\\.svg|.*\\..*).*)',]
+  matcher: ['/', '/(zh|zh-hk|ja)/:path*', '/((?!api|_next|_vercel|icon\\.svg|.*\\..*).*)',]
 };
