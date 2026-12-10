@@ -11,7 +11,7 @@ export function generateOrganizationSchema(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'LivBoss',
+    name: 'LIVBOSS',
     alternateName: '肝动力',
     url: siteUrl,
     logo: `${siteUrl}/logo/livboss-logo.svg`,
@@ -40,7 +40,7 @@ export function generateProductSchema(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'LivBoss Broccoli Sprout Formula',
+    name: 'LIVBOSS Broccoli Sprout Formula',
     description: pick(locale, {
       zh: '高浓度西兰花芽提取物，含有效护肝成分萝卜硫素',
       'zh-hk': '高濃度西蘭花芽提取物，含有效護肝成分蘿蔔硫素',
@@ -50,7 +50,7 @@ export function generateProductSchema(locale: string) {
     image: `${siteUrl}/images/hero-livboss-broccoli.jpg`,
     brand: {
       '@type': 'Brand',
-      name: 'LivBoss',
+      name: 'LIVBOSS',
     },
     offers: {
       '@type': 'Offer',
@@ -74,13 +74,13 @@ export function generateWebsiteSchema(locale: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'LivBoss',
+    name: 'LIVBOSS',
     url: siteUrl,
     description: pick(locale, {
-      zh: 'LivBoss 肝动力 - 专业护肝健康品牌',
-      'zh-hk': 'LivBoss 肝動力 - 專業護肝健康品牌',
-      ja: 'LivBoss - プロフェッショナル肝臓ウェルネスブランド',
-      en: 'LivBoss - Professional Liver Wellness Brand',
+      zh: 'LIVBOSS 肝动力 - 专业护肝健康品牌',
+      'zh-hk': 'LIVBOSS 肝動力 - 專業護肝健康品牌',
+      ja: 'LIVBOSS - プロフェッショナル肝臓ウェルネスブランド',
+      en: 'LIVBOSS - Professional Liver Wellness Brand',
     }),
     inLanguage: dateLocaleFor(locale),
     potentialAction: {

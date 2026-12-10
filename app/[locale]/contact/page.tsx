@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: currentUrl,
-      siteName: 'LivBoss',
+      siteName: 'LIVBOSS',
       locale: ogLocaleFor(locale),
       type: 'website',
       images: [

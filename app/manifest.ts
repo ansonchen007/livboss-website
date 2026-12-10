@@ -2,8 +2,8 @@ import type {MetadataRoute} from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'LivBoss - Premium Liver Wellness',
-    short_name: 'LivBoss',
+    name: 'LIVBOSS - Premium Liver Wellness',
+    short_name: 'LIVBOSS',
     description: 'Premium liver health supplement with broccoli sprout formula for optimal liver support',
     start_url: '/',
     display: 'standalone',

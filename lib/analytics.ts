@@ -29,10 +29,10 @@ export const event = (
   }
 };
 
-// Predefined conversion events for LivBoss
+// Predefined conversion events for LIVBOSS
 
 // Track when user clicks "Buy Now" button
-export const trackBuyNowClick = (platform: string, product: string = 'LivBoss Broccoli Sprout Extract') => {
+export const trackBuyNowClick = (platform: string, product: string = 'LIVBOSS Broccoli Sprout Extract') => {
   event('buy_now_click', {
     event_category: 'ecommerce',
     event_label: platform,
@@ -75,7 +75,7 @@ export const trackProductView = (productName: string) => {
     items: [{
       item_name: productName,
       item_category: 'Health Supplements',
-      item_brand: 'LivBoss',
+      item_brand: 'LIVBOSS',
     }],
   });
 };
@@ -104,9 +104,9 @@ export const trackPurchaseConversion = (platform: string, value: number, currenc
     value: value,
     currency: currency,
     items: [{
-      item_name: 'LivBoss Broccoli Sprout Extract',
+      item_name: 'LIVBOSS Broccoli Sprout Extract',
       item_category: 'Health Supplements',
-      item_brand: 'LivBoss',
+      item_brand: 'LIVBOSS',
       price: value,
       quantity: 1,
     }],

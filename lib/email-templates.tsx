@@ -80,7 +80,7 @@ export function ContactEmailTemplate({
           {/* Footer */}
           <Hr style={{borderColor: '#E5E5E5', margin: '30px 0 20px 0'}} />
           <Text style={{color: '#8B7355', fontSize: '12px', textAlign: 'center'}}>
-            This email was sent from the LivBoss website contact form
+            This email was sent from the LIVBOSS website contact form
           </Text>
           <Text style={{color: '#8B7355', fontSize: '12px', textAlign: 'center'}}>
             www.livboss.com
@@ -114,7 +114,7 @@ export function ContactAutoReplyTemplate({name}: {name: string}) {
           </Text>
 
           <Text style={{color: '#2A2A2A', fontSize: '16px', lineHeight: '1.6', marginBottom: '20px'}}>
-            Thank you for contacting LivBoss. We have received your message and will get back to you within 24-48 hours.
+            Thank you for contacting LIVBOSS. We have received your message and will get back to you within 24-48 hours.
           </Text>
 
           <Text style={{color: '#2A2A2A', fontSize: '16px', lineHeight: '1.6', marginBottom: '30px'}}>
@@ -125,7 +125,7 @@ export function ContactAutoReplyTemplate({name}: {name: string}) {
           <Hr style={{borderColor: '#E5E5E5', margin: '40px 0 20px 0'}} />
           <Text style={{color: '#8B7355', fontSize: '13px', lineHeight: '1.6', margin: '0'}}>
             Best regards,<br />
-            <strong>LivBoss Team</strong>
+            <strong>LIVBOSS Team</strong>
           </Text>
           <Text style={{color: '#8B7355', fontSize: '12px', margin: '15px 0 0 0'}}>
             Email: hello@livboss.com<br />

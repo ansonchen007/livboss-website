@@ -646,7 +646,7 @@ export default function ContentZH() {
         <section className="mt-12 p-6 bg-gray-100 border-l-4 border-gray-400 rounded-r-lg">
           <h3 className="text-lg font-medium text-gray-800 mb-3">免責聲明</h3>
           <p className="text-gray-700 text-sm leading-relaxed">
-            本文內容僅供科普和一般性參考，不構成任何醫療建議或專業指導。文中提及的研究結果可能因樣本量、方法學差異等原因存在侷限性。讀者在考慮使用西蘭花芽或相關補充劑前，應諮詢合格的醫療專業人員。LivBoss及本文作者不對因使用本文信息而產生的任何直接或間接後果承擔責任。
+            本文內容僅供科普和一般性參考，不構成任何醫療建議或專業指導。文中提及的研究結果可能因樣本量、方法學差異等原因存在侷限性。讀者在考慮使用西蘭花芽或相關補充劑前，應諮詢合格的醫療專業人員。LIVBOSS及本文作者不對因使用本文信息而產生的任何直接或間接後果承擔責任。
           </p>
         </section>
     </>

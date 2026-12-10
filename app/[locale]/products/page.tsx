@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props) {
       title: metaTitle,
       description: metaDescription,
       url: currentUrl,
-      siteName: 'LivBoss',
+      siteName: 'LIVBOSS',
       locale: ogLocaleFor(locale),
       type: 'website',
       images: [
@@ -84,11 +84,11 @@ export default async function ProductsPage({ params }: Props) {
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "name": "LivBoss Broccoli Sprout Liver Support",
+    "name": "LIVBOSS Broccoli Sprout Liver Support",
     "description": "Premium dietary supplement featuring high-potency broccoli sprout extract combined with scientifically-validated nutrients to support liver health and daily wellness. Our flagship formula provides clinically-researched doses of ingredients that support the liver's natural detoxification pathways.",
     "brand": {
       "@type": "Brand",
-      "name": "LivBoss"
+      "name": "LIVBOSS"
     },
     "image": [
       `${siteUrl}/images/hero-livboss-broccoli.jpg`,
@@ -108,7 +108,7 @@ export default async function ProductsPage({ params }: Props) {
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@type": "Organization",
-        "name": "LivBoss Group Limited"
+        "name": "LIVBOSS Group Limited"
       },
       "shippingDetails": {
         "@type": "OfferShippingDetails",
@@ -209,7 +209,7 @@ export default async function ProductsPage({ params }: Props) {
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-champagne-gold/20 bg-paper-bg">
                 <Image 
                   src="/images/product-formula-visualization.jpg" 
-                  alt="LivBoss Broccoli Sprout Formula - Premium Scientific Visualization"
+                  alt="LIVBOSS Broccoli Sprout Formula - Premium Scientific Visualization"
                   fill
                   unoptimized
                   className="object-cover object-center"

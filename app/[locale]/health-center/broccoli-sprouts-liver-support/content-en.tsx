@@ -645,7 +645,7 @@ export default function ContentEN() {
         <section className="mt-12 p-6 bg-gray-100 border-l-4 border-gray-400 rounded-r-lg">
           <h3 className="text-lg font-medium text-gray-800 mb-3">Disclaimer</h3>
           <p className="text-gray-700 text-sm leading-relaxed">
-            The content of this article is for educational purposes and general reference only and does not constitute medical advice or professional guidance. The research findings mentioned may have limitations due to sample size, methodological differences, and other factors. Readers should consult a qualified healthcare professional before considering the use of broccoli sprouts or related supplements. LivBoss and the author(s) of this article assume no responsibility for any direct or indirect consequences arising from the use of the information in this article.
+            The content of this article is for educational purposes and general reference only and does not constitute medical advice or professional guidance. The research findings mentioned may have limitations due to sample size, methodological differences, and other factors. Readers should consult a qualified healthcare professional before considering the use of broccoli sprouts or related supplements. LIVBOSS and the author(s) of this article assume no responsibility for any direct or indirect consequences arising from the use of the information in this article.
           </p>
         </section>
     </>

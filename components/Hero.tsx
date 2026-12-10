@@ -39,7 +39,7 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent" />
                 <div className="relative text-center p-8">
                   <div className="text-6xl mb-4">🧡</div>
-                  <div className="text-2xl font-bold text-deep-brown">LivBoss</div>
+                  <div className="text-2xl font-bold text-deep-brown">LIVBOSS</div>
                   <div className="text-lg text-deep-brown/80">肝动力</div>
                 </div>
               </div>

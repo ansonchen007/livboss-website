@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props) {
       title: metaTitle,
       description: metaDescription,
       url: currentUrl,
-      siteName: 'LivBoss',
+      siteName: 'LIVBOSS',
       locale: ogLocaleFor(locale),
       type: 'website',
       images: [

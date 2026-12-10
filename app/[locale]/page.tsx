@@ -32,7 +32,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     title: metaTitle,
     description: metaDescription,
     keywords: 'liver health, liver support, broccoli sprout, sulforaphane, 肝脏健康, 护肝, 西兰花芽, 肝パワー, ブロッコリースプラウト',
-    authors: [{name: 'LivBoss'}],
+    authors: [{name: 'LIVBOSS'}],
     openGraph: {
       title: metaTitle,
       description: metaDescription,

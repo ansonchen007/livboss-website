@@ -39,7 +39,7 @@ export default function ProductsSection() {
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-paper-bg">
               <Image 
                 src="/images/product-formula-visualization.jpg" 
-                alt="LivBoss Broccoli Sprout Formula"
+                alt="LIVBOSS Broccoli Sprout Formula"
                 fill
                 unoptimized
                 className="object-cover"

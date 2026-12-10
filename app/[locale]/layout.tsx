@@ -34,13 +34,13 @@ export default async function LocaleLayout({
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "LivBoss Group Limited",
+    "name": "LIVBOSS Group Limited",
     "alternateName": "力博斯集团有限公司",
     "url": siteUrl,
     "logo": `${siteUrl}/logo/livboss-logo.svg`,
     "brand": {
       "@type": "Brand",
-      "name": "LivBoss"
+      "name": "LIVBOSS"
     },
     "contactPoint": [
       {

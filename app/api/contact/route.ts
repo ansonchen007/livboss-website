@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
             <h3 style="color: #4A3728; font-size: 16px;">Message:</h3>
             <div class="message-box">${message}</div>
             <div class="footer">
-              <p>This email was sent from the LivBoss website contact form</p>
+              <p>This email was sent from the LIVBOSS website contact form</p>
               <p>www.livboss.com</p>
             </div>
           </div>
@@ -143,10 +143,10 @@ export async function POST(request: NextRequest) {
               <p>Liver Wellness</p>
             </div>
             <p>Dear ${name},</p>
-            <p>Thank you for contacting LivBoss. We have received your message and will get back to you within 24-48 hours.</p>
+            <p>Thank you for contacting LIVBOSS. We have received your message and will get back to you within 24-48 hours.</p>
             <p>For urgent inquiries, please contact us via WhatsApp at +852 5199 7110.</p>
             <div class="footer">
-              <p>Best regards,<br><strong>LivBoss Team</strong></p>
+              <p>Best regards,<br><strong>LIVBOSS Team</strong></p>
               <p>Email: hello@livboss.com<br>WhatsApp: +852 5199 7110<br>Website: www.livboss.com</p>
             </div>
           </div>
@@ -154,9 +154,9 @@ export async function POST(request: NextRequest) {
       </html>
     `;
 
-    // Send email to LivBoss team
+    // Send email to LIVBOSS team
     const {data: teamEmailData, error: teamEmailError} = await resend.emails.send({
-      from: 'LivBoss Contact Form <noreply@livboss.com>',
+      from: 'LIVBOSS Contact Form <noreply@livboss.com>',
       to: ['hello@livboss.com'],
       replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
@@ -173,9 +173,9 @@ export async function POST(request: NextRequest) {
 
     // Send auto-reply to customer
     const {data: autoReplyData, error: autoReplyError} = await resend.emails.send({
-      from: 'LivBoss <hello@livboss.com>',
+      from: 'LIVBOSS <hello@livboss.com>',
       to: [email],
-      subject: 'Thank you for contacting LivBoss',
+      subject: 'Thank you for contacting LIVBOSS',
       html: autoReplyHtml,
     });
 
