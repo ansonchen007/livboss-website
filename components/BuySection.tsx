@@ -14,10 +14,20 @@ export default function BuySection() {
 
   const marketplaces = [
     {
+      key: 'hk',
+      name: t('marketplaces.hk.name'),
+      platforms: t('marketplaces.hk.platforms'),
+      status: t('marketplaces.hk.status'),
+      url: 'https://wa.me/85251997110',
+      available: true
+    },
+    {
       key: 'sea',
       name: t('marketplaces.sea.name'),
       platforms: t('marketplaces.sea.platforms'),
-      status: t('marketplaces.sea.status')
+      status: t('marketplaces.sea.status'),
+      url: 'https://www.lazada.com.my/shop/livboss',
+      available: true
     },
     {
       key: 'cn',
@@ -69,37 +79,65 @@ export default function BuySection() {
         </div>
 
         {/* Marketplace Grid */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {marketplaces.map((marketplace) => (
-            <div
-              key={marketplace.key}
-              className="bg-white rounded-2xl p-8 border border-champagne-gold/30 shadow-sm hover:shadow-md transition-all duration-300 hover:border-primary/30"
-            >
-              {/* Region Icon Placeholder */}
-              <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-primary/10 to-champagne-gold/20 rounded-full flex items-center justify-center">
-                <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+          {marketplaces.map((marketplace) => {
+            const cardContent = (
+              <>
+                {/* Region Icon Placeholder */}
+                <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-primary/10 to-champagne-gold/20 rounded-full flex items-center justify-center">
+                  <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+
+                {/* Region Name */}
+                <h3 className="text-xl font-semibold text-deep-brown text-center mb-3">
+                  {marketplace.name}
+                </h3>
+
+                {/* Platforms */}
+                <p className="text-sm text-text-primary/60 text-center mb-4 font-light">
+                  {marketplace.platforms}
+                </p>
+
+                {/* Status Badge */}
+                <div className="text-center">
+                  <span
+                    className={`inline-block px-4 py-1.5 text-xs font-medium rounded-full ${
+                      marketplace.available
+                        ? 'bg-primary text-white'
+                        : 'bg-primary/10 text-primary'
+                    }`}
+                  >
+                    {marketplace.status}
+                  </span>
+                </div>
+              </>
+            );
+
+            const baseClass =
+              'bg-white rounded-2xl p-8 border border-champagne-gold/30 shadow-sm transition-all duration-300';
+
+            return marketplace.url ? (
+              <a
+                key={marketplace.key}
+                href={marketplace.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackBuyNowClick(marketplace.key)}
+                className={`${baseClass} block hover:shadow-md hover:border-primary/40`}
+              >
+                {cardContent}
+              </a>
+            ) : (
+              <div
+                key={marketplace.key}
+                className={`${baseClass} hover:shadow-md hover:border-primary/30`}
+              >
+                {cardContent}
               </div>
-
-              {/* Region Name */}
-              <h3 className="text-xl font-semibold text-deep-brown text-center mb-3">
-                {marketplace.name}
-              </h3>
-
-              {/* Platforms */}
-              <p className="text-sm text-text-primary/60 text-center mb-4 font-light">
-                {marketplace.platforms}
-              </p>
-
-              {/* Status Badge */}
-              <div className="text-center">
-                <span className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-xs font-medium rounded-full">
-                  {marketplace.status}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Additional Info */}

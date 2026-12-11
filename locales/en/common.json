@@ -179,10 +179,15 @@
     "ctaPrimary": "Contact us for purchase channels",
     "ctaSecondary": "Apply for partnership / distribution",
     "marketplaces": {
+      "hk": {
+        "name": "Hong Kong",
+        "platforms": "Official Store / WhatsApp",
+        "status": "Available now"
+      },
       "sea": {
         "name": "Southeast Asia",
         "platforms": "Lazada / Shopee",
-        "status": "Coming soon"
+        "status": "Available now"
       },
       "cn": {
         "name": "Mainland China",

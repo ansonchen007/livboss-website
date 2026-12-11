@@ -179,10 +179,15 @@
     "ctaPrimary": "联系了解购买渠道",
     "ctaSecondary": "申请代理合作",
     "marketplaces": {
+      "hk": {
+        "name": "香港",
+        "platforms": "官方直购 / WhatsApp",
+        "status": "现已发售"
+      },
       "sea": {
         "name": "东南亚地区",
         "platforms": "Lazada / Shopee",
-        "status": "即将上线"
+        "status": "现已发售"
       },
       "cn": {
         "name": "中国大陆",
